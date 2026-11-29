@@ -56,10 +56,24 @@ jobs:
           TAG="${{ inputs.tag || github.ref_name }}"
           cp app/build/outputs/apk/release/app-release.apk "Placebo-Location-Accuracy-${TAG}.apk"
 
+      - name: Extract release notes from CHANGELOG.md
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VER="${TAG#v}"
+          awk -v ver="$VER" '
+            $0 ~ "^## \\[" ver "\\]" { found=1; next }
+            found && /^## \[/ { exit }
+            found { print }
+          ' CHANGELOG.md > release_notes.md
+          if [ ! -s release_notes.md ]; then
+            echo "Release ${TAG}" > release_notes.md
+          fi
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
-          generate_release_notes: true
+          body_path: release_notes.md
+          generate_release_notes: false
           files: |
             Placebo-Location-Accuracy-*.apk
