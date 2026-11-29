@@ -27,7 +27,7 @@
     <string name="section_protection">定位防護</string>
     <string name="section_diagnostics">診斷</string>
     <string name="section_scope_hint">建議 LSPosed 作用範圍</string>
-    <string name="section_companion">姊妹套件搭配</string>
+    <string name="section_companion">搭配套件</string>
     <string name="info_hint_desc">功能說明</string>
 
     <!-- Protection Switches -->
