@@ -8,6 +8,17 @@
 
 Placebo Location Accuracy 採反方向處理：讓系統裡的「Google 定位精確度」維持開啟，不跟系統對抗，但在底層把網路定位整條鏈路架空。打開系統定位時，App 只拿得到純 GPS（GNSS 衛星）座標；關掉系統定位時，會清掉 GMS 的特權繞過旗標（`locationSettingsIgnored`），徹底停止背景供位。
 
+## 姊妹套件 — Kizaki Works 定位防護系列
+
+Placebo Location Accuracy 可與姊妹專案 **[Alibi Mock Location](https://github.com/kizaki-R/Alibi-Mock-Location)** 搭配使用：
+
+| 模組 | 職責分工 | 建議作用範圍 |
+|---|---|---|
+| **Placebo Location Accuracy** *(本專案)* | 架空 Google 定位精確度（Wi-Fi / 基地台 / BLE 網路定位），僅保留純 GPS 衛星座標，避免定位被網路定位拉回真實位置。 | `system`、`com.google.android.gms` 等系統服務 |
+| **[Alibi Mock Location](https://github.com/kizaki-R/Alibi-Mock-Location)** | 對勾選的目標 App 隱藏模擬定位標記（`Location.isMock`、`Settings.Secure`、`AppOps`、模擬權限掃描與可選開發者選項）。 | 僅勾選目標 App |
+
+雙模組並用即可同時達成純 GPS 衛星鎖定與反模擬定位偵測。
+
 ## 環境需求
 
 - Android 9–16+（API 28–36+，主要支援 Android 13、14、15 與 16）

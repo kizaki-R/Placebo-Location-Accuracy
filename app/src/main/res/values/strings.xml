@@ -27,6 +27,8 @@
     <string name="section_protection">Protection</string>
     <string name="section_diagnostics">Diagnostics</string>
     <string name="section_scope_hint">Recommended LSPosed Scope</string>
+    <string name="section_companion">Companion Module</string>
+    <string name="info_hint_desc">Details</string>
 
     <!-- Protection Switches -->
     <string name="pref_block_network_location_title">Pure GPS Only</string>
@@ -56,6 +58,15 @@
     <string name="scope_chip_gsf">Google Services Framework · com.google.android.gsf</string>
     <string name="scope_chip_phone">Phone Services · com.android.phone</string>
     <string name="scope_chip_bluetooth">Bluetooth · com.android.bluetooth</string>
+
+    <!-- Companion Module (Alibi Mock Location) -->
+    <string name="sister_alibi_title">Alibi Mock Location</string>
+    <string name="sister_alibi_badge_recommended">Recommended</string>
+    <string name="sister_alibi_badge_installed">Installed</string>
+    <string name="sister_alibi_summary_install">Hides mock location flags (isMock), system settings, and permission scans from selected target apps against anti-cheat checks.</string>
+    <string name="sister_alibi_summary_installed">Both modules ready: pure GPS satellite lock + anti-mock-location detection.</string>
+    <string name="sister_alibi_action_get">GitHub</string>
+    <string name="sister_alibi_action_open">Open</string>
 
     <!-- Footer & Errors -->
     <string name="footer_github_label">GitHub</string>

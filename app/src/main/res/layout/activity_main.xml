@@ -31,20 +31,27 @@
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="12dp"
+                android:layout_marginEnd="10dp"
                 android:layout_weight="1"
                 android:orientation="vertical">
 
                 <com.google.android.material.textview.MaterialTextView
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:ellipsize="end"
                     android:letterSpacing="-0.02"
+                    android:maxLines="1"
                     android:text="@string/app_name"
                     android:textColor="@color/text_primary"
                     android:textSize="21sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:autoSizeMaxTextSize="21sp"
+                    app:autoSizeMinTextSize="11sp"
+                    app:autoSizeStepGranularity="0.5sp"
+                    app:autoSizeTextType="uniform" />
 
                 <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvAppSubtitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
@@ -57,7 +64,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnLanguage"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:clickable="true"
                 android:contentDescription="@string/language_button_desc"
                 android:focusable="true"
@@ -70,11 +77,14 @@
 
                 <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
+                    android:minHeight="38dp"
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
-                    android:paddingEnd="14dp">
+                    android:paddingTop="6dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="6dp">
 
                     <ImageView
                         android:layout_width="17dp"
@@ -88,9 +98,10 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
+                        android:maxLines="1"
                         android:text="@string/language_badge_system"
                         android:textColor="@color/text_primary"
-                        android:textSize="13sp"
+                        android:textSize="13dp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -173,6 +184,21 @@
                             android:textSize="11.5sp"
                             android:textStyle="bold" />
                     </LinearLayout>
+
+                    <!-- Shown only while active; the explanation moves into its info popup. -->
+                    <ImageView
+                        android:id="@+id/btnInfoStatus"
+                        android:layout_width="34dp"
+                        android:layout_height="34dp"
+                        android:layout_marginStart="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/info_hint_desc"
+                        android:focusable="true"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_info_outline"
+                        android:visibility="gone"
+                        app:tint="@color/status_active_detail" />
                 </LinearLayout>
 
                 <com.google.android.material.textview.MaterialTextView
@@ -189,6 +215,7 @@
 
         <!-- Section: Protection -->
         <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvSectionProtection"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
@@ -227,53 +254,52 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
-                    android:minHeight="76dp"
+                    android:minHeight="58dp"
                     android:orientation="horizontal"
                     android:paddingStart="16dp"
-                    android:paddingTop="14dp"
+                    android:paddingTop="10dp"
                     android:paddingEnd="16dp"
-                    android:paddingBottom="14dp">
+                    android:paddingBottom="10dp">
 
                     <FrameLayout
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_icon_badge"
                         android:backgroundTint="@color/badge_gps_bg">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_gps_fixed"
                             app:tint="@color/badge_gps_fg" />
                     </FrameLayout>
 
-                    <LinearLayout
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvTitleBlockNetworkLocation"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
-                        android:layout_marginEnd="12dp"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:text="@string/pref_block_network_location_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/pref_block_network_location_title"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:lineSpacingExtra="1.5dp"
-                            android:text="@string/pref_block_network_location_summary"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/btnInfoBlockNetworkLocation"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/info_hint_desc"
+                        android:focusable="true"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_info_outline"
+                        app:tint="@color/text_tertiary" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchBlockNetworkLocation"
@@ -284,7 +310,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginStart="70dp"
+                    android:layout_marginStart="68dp"
                     android:layout_marginEnd="16dp"
                     android:background="@color/divider_subtle" />
 
@@ -297,53 +323,52 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
-                    android:minHeight="76dp"
+                    android:minHeight="58dp"
                     android:orientation="horizontal"
                     android:paddingStart="16dp"
-                    android:paddingTop="14dp"
+                    android:paddingTop="10dp"
                     android:paddingEnd="16dp"
-                    android:paddingBottom="14dp">
+                    android:paddingBottom="10dp">
 
                     <FrameLayout
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_icon_badge"
                         android:backgroundTint="@color/badge_wifi_bg">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_wifi_off"
                             app:tint="@color/badge_wifi_fg" />
                     </FrameLayout>
 
-                    <LinearLayout
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvTitleBlockGmsWifi"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
-                        android:layout_marginEnd="12dp"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:text="@string/pref_block_gms_wifi_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/pref_block_gms_wifi_title"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:lineSpacingExtra="1.5dp"
-                            android:text="@string/pref_block_gms_wifi_summary"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/btnInfoBlockGmsWifi"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/info_hint_desc"
+                        android:focusable="true"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_info_outline"
+                        app:tint="@color/text_tertiary" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchBlockGmsWifi"
@@ -354,7 +379,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginStart="70dp"
+                    android:layout_marginStart="68dp"
                     android:layout_marginEnd="16dp"
                     android:background="@color/divider_subtle" />
 
@@ -367,53 +392,52 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
-                    android:minHeight="76dp"
+                    android:minHeight="58dp"
                     android:orientation="horizontal"
                     android:paddingStart="16dp"
-                    android:paddingTop="14dp"
+                    android:paddingTop="10dp"
                     android:paddingEnd="16dp"
-                    android:paddingBottom="14dp">
+                    android:paddingBottom="10dp">
 
                     <FrameLayout
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_icon_badge"
                         android:backgroundTint="@color/badge_cell_bg">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_cell_tower"
                             app:tint="@color/badge_cell_fg" />
                     </FrameLayout>
 
-                    <LinearLayout
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvTitleBlockGmsCell"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
-                        android:layout_marginEnd="12dp"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:text="@string/pref_block_gms_cell_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/pref_block_gms_cell_title"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:lineSpacingExtra="1.5dp"
-                            android:text="@string/pref_block_gms_cell_summary"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/btnInfoBlockGmsCell"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/info_hint_desc"
+                        android:focusable="true"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_info_outline"
+                        app:tint="@color/text_tertiary" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchBlockGmsCell"
@@ -424,7 +448,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginStart="70dp"
+                    android:layout_marginStart="68dp"
                     android:layout_marginEnd="16dp"
                     android:background="@color/divider_subtle" />
 
@@ -437,53 +461,52 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
-                    android:minHeight="76dp"
+                    android:minHeight="58dp"
                     android:orientation="horizontal"
                     android:paddingStart="16dp"
-                    android:paddingTop="14dp"
+                    android:paddingTop="10dp"
                     android:paddingEnd="16dp"
-                    android:paddingBottom="14dp">
+                    android:paddingBottom="10dp">
 
                     <FrameLayout
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_icon_badge"
                         android:backgroundTint="@color/badge_ble_bg">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_bluetooth"
                             app:tint="@color/badge_ble_fg" />
                     </FrameLayout>
 
-                    <LinearLayout
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvTitleBlockGmsBle"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
-                        android:layout_marginEnd="12dp"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:text="@string/pref_block_gms_ble_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/pref_block_gms_ble_title"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:lineSpacingExtra="1.5dp"
-                            android:text="@string/pref_block_gms_ble_summary"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/btnInfoBlockGmsBle"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/info_hint_desc"
+                        android:focusable="true"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_info_outline"
+                        app:tint="@color/text_tertiary" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchBlockGmsBle"
@@ -494,7 +517,7 @@
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginStart="70dp"
+                    android:layout_marginStart="68dp"
                     android:layout_marginEnd="16dp"
                     android:background="@color/divider_subtle" />
 
@@ -507,53 +530,52 @@
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center_vertical"
-                    android:minHeight="76dp"
+                    android:minHeight="58dp"
                     android:orientation="horizontal"
                     android:paddingStart="16dp"
-                    android:paddingTop="14dp"
+                    android:paddingTop="10dp"
                     android:paddingEnd="16dp"
-                    android:paddingBottom="14dp">
+                    android:paddingBottom="10dp">
 
                     <FrameLayout
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:background="@drawable/bg_icon_badge"
                         android:backgroundTint="@color/badge_lock_bg">
 
                         <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
+                            android:layout_width="19dp"
+                            android:layout_height="19dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_lock_shield"
                             app:tint="@color/badge_lock_fg" />
                     </FrameLayout>
 
-                    <LinearLayout
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvTitleBlockLocationBypass"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="14dp"
-                        android:layout_marginEnd="12dp"
+                        android:layout_marginEnd="4dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:text="@string/pref_block_location_bypass_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/pref_block_location_bypass_title"
-                            android:textColor="@color/text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <com.google.android.material.textview.MaterialTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:lineSpacingExtra="1.5dp"
-                            android:text="@string/pref_block_location_bypass_summary"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
+                    <ImageView
+                        android:id="@+id/btnInfoBlockLocationBypass"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="@string/info_hint_desc"
+                        android:focusable="true"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_info_outline"
+                        app:tint="@color/text_tertiary" />
 
                     <com.google.android.material.materialswitch.MaterialSwitch
                         android:id="@+id/switchBlockLocationBypass"
@@ -565,6 +587,7 @@
 
         <!-- Section: Diagnostics -->
         <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvSectionDiagnostics"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
@@ -594,53 +617,52 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
-                android:minHeight="76dp"
+                android:minHeight="58dp"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
-                android:paddingTop="14dp"
+                android:paddingTop="10dp"
                 android:paddingEnd="16dp"
-                android:paddingBottom="14dp">
+                android:paddingBottom="10dp">
 
                 <FrameLayout
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
                     android:background="@drawable/bg_icon_badge"
                     android:backgroundTint="@color/badge_log_bg">
 
                     <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
+                        android:layout_width="19dp"
+                        android:layout_height="19dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
                         android:src="@drawable/ic_terminal"
                         app:tint="@color/badge_log_fg" />
                 </FrameLayout>
 
-                <LinearLayout
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvTitleVerboseLogging"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="14dp"
-                    android:layout_marginEnd="12dp"
+                    android:layout_marginEnd="4dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:text="@string/pref_verbose_logging_title"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-                    <com.google.android.material.textview.MaterialTextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:text="@string/pref_verbose_logging_title"
-                        android:textColor="@color/text_primary"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.textview.MaterialTextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:lineSpacingExtra="1.5dp"
-                        android:text="@string/pref_verbose_logging_summary"
-                        android:textColor="@color/text_secondary"
-                        android:textSize="12.5sp" />
-                </LinearLayout>
+                <ImageView
+                    android:id="@+id/btnInfoVerboseLogging"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="@string/info_hint_desc"
+                    android:focusable="true"
+                    android:padding="6dp"
+                    android:src="@drawable/ic_info_outline"
+                    app:tint="@color/text_tertiary" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/switchVerboseLogging"
@@ -650,6 +672,19 @@
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Section: Recommended LSPosed Scope -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvSectionScopeHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginBottom="10dp"
+            android:letterSpacing="0.04"
+            android:text="@string/section_scope_hint"
+            android:textAllCaps="true"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -679,80 +714,205 @@
                         app:tint="@color/brand_primary" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvScopeGroupRequired"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
-                        android:text="@string/section_scope_hint"
+                        android:text="@string/scope_group_required"
                         android:textColor="@color/text_primary"
-                        android:textSize="14.5sp"
+                        android:textSize="13sp"
                         android:textStyle="bold" />
                 </LinearLayout>
-
-                <!-- Required group -->
-                <com.google.android.material.textview.MaterialTextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginBottom="8dp"
-                    android:text="@string/scope_group_required"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
 
                 <com.google.android.material.chip.ChipGroup
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     app:chipSpacingHorizontal="8dp"
                     app:chipSpacingVertical="6dp">
 
                     <com.google.android.material.chip.Chip
+                        android:id="@+id/chipScopeSystem"
                         style="@style/Widget.Placebo.ScopeChip.Required"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/scope_chip_system" />
 
                     <com.google.android.material.chip.Chip
+                        android:id="@+id/chipScopeGms"
                         style="@style/Widget.Placebo.ScopeChip.Required"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/scope_chip_gms" />
                 </com.google.android.material.chip.ChipGroup>
 
-                <!-- Recommended group -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="14dp"
+                    android:background="@color/divider_subtle" />
+
                 <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvScopeGroupRecommended"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="14dp"
-                    android:layout_marginBottom="8dp"
                     android:text="@string/scope_group_recommended"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12sp"
+                    android:textSize="13sp"
                     android:textStyle="bold" />
 
                 <com.google.android.material.chip.ChipGroup
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     app:chipSpacingHorizontal="8dp"
                     app:chipSpacingVertical="6dp">
 
                     <com.google.android.material.chip.Chip
+                        android:id="@+id/chipScopeGsf"
                         style="@style/Widget.Placebo.ScopeChip.Optional"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/scope_chip_gsf" />
 
                     <com.google.android.material.chip.Chip
+                        android:id="@+id/chipScopePhone"
                         style="@style/Widget.Placebo.ScopeChip.Optional"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/scope_chip_phone" />
 
                     <com.google.android.material.chip.Chip
+                        android:id="@+id/chipScopeBluetooth"
                         style="@style/Widget.Placebo.ScopeChip.Optional"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="@string/scope_chip_bluetooth" />
                 </com.google.android.material.chip.ChipGroup>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Section: Companion Sister Module -->
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvSectionCompanion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="10dp"
+            android:letterSpacing="0.04"
+            android:text="@string/section_companion"
+            android:textAllCaps="true"
+            android:textColor="@color/text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardSisterAlibi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="@color/surface_card"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="0dp"
+            app:rippleColor="@color/companion_rec_bg"
+            app:strokeColor="@color/surface_card_stroke"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingTop="15dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="15dp">
+
+                <ImageView
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_sister_alibi" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/sister_alibi_title"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14.5sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/pillSisterBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_pill"
+                        android:backgroundTint="@color/companion_rec_bg"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="2dp">
+
+                        <View
+                            android:id="@+id/dotSisterBadge"
+                            android:layout_width="5.5dp"
+                            android:layout_height="5.5dp"
+                            android:layout_marginEnd="5dp"
+                            android:background="@drawable/bg_status_dot"
+                            android:backgroundTint="@color/companion_rec_fg" />
+
+                        <com.google.android.material.textview.MaterialTextView
+                            android:id="@+id/tvSisterBadge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/sister_alibi_badge_recommended"
+                            android:textColor="@color/companion_rec_fg"
+                            android:textSize="10.5sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvSisterSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:lineSpacingExtra="1.5dp"
+                        android:text="@string/sister_alibi_summary_install"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/tvSisterAction"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill"
+                    android:backgroundTint="@color/companion_rec_bg"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:minHeight="32dp"
+                    android:paddingStart="13dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="13dp"
+                    android:paddingBottom="6dp"
+                    android:text="@string/sister_alibi_action_get"
+                    android:textColor="@color/companion_rec_fg"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -767,7 +927,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnGithubRepo"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:clickable="true"
                 android:contentDescription="@string/footer_github_desc"
@@ -781,11 +941,14 @@
 
                 <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
+                    android:minHeight="38dp"
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
-                    android:paddingEnd="14dp">
+                    android:paddingTop="6dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="6dp">
 
                     <ImageView
                         android:layout_width="16dp"
@@ -795,19 +958,21 @@
                         app:tint="@color/text_primary" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvFooterGithub"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
+                        android:maxLines="1"
                         android:text="@string/footer_github_label"
                         android:textColor="@color/text_primary"
-                        android:textSize="12.5sp"
+                        android:textSize="12.5dp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:layout_marginEnd="8dp"
                 android:clickable="false"
                 android:focusable="false"
@@ -820,19 +985,23 @@
                 <com.google.android.material.textview.MaterialTextView
                     android:id="@+id/tvFooterVersion"
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center"
+                    android:maxLines="1"
+                    android:minHeight="38dp"
                     android:paddingStart="13dp"
+                    android:paddingTop="6dp"
                     android:paddingEnd="13dp"
+                    android:paddingBottom="6dp"
                     android:textColor="@color/text_secondary"
-                    android:textSize="12.5sp"
+                    android:textSize="12.5dp"
                     android:textStyle="bold" />
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnAuthorProfile"
                 android:layout_width="wrap_content"
-                android:layout_height="38dp"
+                android:layout_height="wrap_content"
                 android:clickable="true"
                 android:contentDescription="@string/footer_author_desc"
                 android:focusable="true"
@@ -845,11 +1014,14 @@
 
                 <LinearLayout
                     android:layout_width="wrap_content"
-                    android:layout_height="match_parent"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
+                    android:minHeight="38dp"
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
-                    android:paddingEnd="14dp">
+                    android:paddingTop="6dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="6dp">
 
                     <ImageView
                         android:layout_width="16dp"
@@ -859,12 +1031,14 @@
                         app:tint="@color/brand_primary" />
 
                     <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/tvFooterAuthor"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
+                        android:maxLines="1"
                         android:text="@string/footer_author_label"
                         android:textColor="@color/text_primary"
-                        android:textSize="12.5sp"
+                        android:textSize="12.5dp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>

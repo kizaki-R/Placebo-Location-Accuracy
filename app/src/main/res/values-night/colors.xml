@@ -71,4 +71,12 @@
     <color name="scope_optional_bg">#202D33</color>
     <color name="scope_optional_stroke">#30434C</color>
     <color name="scope_optional_text">#AFC4CF</color>
+
+    <!-- Companion Status Badges -->
+    <color name="companion_ok_bg">#123828</color>
+    <color name="companion_ok_dot">#34D399</color>
+    <color name="companion_ok_text">#6EE7B7</color>
+
+    <color name="companion_rec_bg">#0C2B40</color>
+    <color name="companion_rec_fg">#7DD3FC</color>
 </resources>

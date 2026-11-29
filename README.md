@@ -8,6 +8,17 @@ Some Android ROMs and Google Play services builds keep flipping **Google Locatio
 
 Placebo Location Accuracy takes the opposite route. Leave the system **Google Location Accuracy** toggle on; this LSPosed module neutralizes the network-location stack underneath so the switch does nothing. When you turn on Location, apps get pure GPS (GNSS) satellite fixes only. When you turn off Location, GMS privilege bypass flags (`locationSettingsIgnored`) are stripped.
 
+## Sister Project — Kizaki Works Location Suite
+
+Placebo Location Accuracy pairs directly with **[Alibi Mock Location](https://github.com/kizaki-R/Alibi-Mock-Location)**:
+
+| Module | Role | Target Scope |
+|---|---|---|
+| **Placebo Location Accuracy** *(this project)* | Neutralizes Google Location Accuracy (Wi-Fi / Cell / BLE network positioning) so apps only receive pure GPS/GNSS coordinates and never snap back to your real network location. | `system`, `com.google.android.gms`, etc. |
+| **[Alibi Mock Location](https://github.com/kizaki-R/Alibi-Mock-Location)** | Hides mock location indicators (`Location.isMock`, `Settings.Secure`, `AppOps`, mock permission scans, and optional Developer Options) from target apps. | Selected target apps only |
+
+Using both together gives you clean GPS-only coordinates **and** anti-mock-location detection coverage.
+
 ## Requirements
 
 - Android 9–16+ (API 28–36+, primarily targeting Android 13, 14, 15, and 16)

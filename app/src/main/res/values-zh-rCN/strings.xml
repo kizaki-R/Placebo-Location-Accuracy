@@ -27,6 +27,8 @@
     <string name="section_protection">定位防护</string>
     <string name="section_diagnostics">诊断</string>
     <string name="section_scope_hint">建议 LSPosed 作用域</string>
+    <string name="section_companion">姊妹模块搭配</string>
+    <string name="info_hint_desc">功能说明</string>
 
     <!-- Protection Switches -->
     <string name="pref_block_network_location_title">架空网络定位（仅纯 GPS）</string>
@@ -56,6 +58,15 @@
     <string name="scope_chip_gsf">Google 服务框架 · com.google.android.gsf</string>
     <string name="scope_chip_phone">电话服务 · com.android.phone</string>
     <string name="scope_chip_bluetooth">蓝牙 · com.android.bluetooth</string>
+
+    <!-- Companion Module (Alibi Mock Location) -->
+    <string name="sister_alibi_title">Alibi Mock Location</string>
+    <string name="sister_alibi_badge_recommended">建议搭配</string>
+    <string name="sister_alibi_badge_installed">已安装</string>
+    <string name="sister_alibi_summary_install">对勾选的目标应用隐藏模拟定位标记（isMock）、系统设置与权限扫描，防反作弊检测。</string>
+    <string name="sister_alibi_summary_installed">双模块已就位：纯 GPS 卫星锁定 ＋ 反模拟定位检测。</string>
+    <string name="sister_alibi_action_get">获取</string>
+    <string name="sister_alibi_action_open">打开</string>
 
     <!-- Footer & Errors -->
     <string name="footer_github_label">GitHub</string>

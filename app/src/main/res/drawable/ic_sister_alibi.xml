@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="44dp"
+    android:height="44dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+
+    <!-- Rounded gradient background (#17586B -> #08222E) -->
+    <path android:pathData="M116,0 L396,0 A116,116 0 0,1 512,116 L512,396 A116,116 0 0,1 396,512 L116,512 A116,116 0 0,1 0,396 L0,116 A116,116 0 0,1 116,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="512"
+                android:endY="512"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#FF17586B"
+                    android:offset="0" />
+                <item
+                    android:color="#FF08222E"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Subtle inner border -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M116,4 L396,4 A112,112 0 0,1 508,116 L508,396 A112,112 0 0,1 396,508 L116,508 A112,112 0 0,1 4,396 L4,116 A112,112 0 0,1 116,4 Z"
+        android:strokeAlpha="0.12"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="4" />
+
+    <!-- Left solid half pin (silver gradient #FFFFFF -> #94A3B8) -->
+    <path android:pathData="M242.48,101.53 L242.48,184.41 A37.44,37.44 0 0,0 242.48,254.23 L242.48,419.50 L155.85,282.77 A118.56,118.56 0 0,1 242.48,101.53 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="256"
+                android:endY="450"
+                android:startX="256"
+                android:startY="110"
+                android:type="linear">
+                <item
+                    android:color="#FFFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#FF94A3B8"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Right hollow half pin (silver gradient stroke) -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M286.16,121.96 A101.92,101.92 0 0,1 342.09,273.87 L286.16,362.15 L286.16,264.21 A54.08,54.08 0 0,0 286.16,174.43 Z"
+        android:strokeLineJoin="round"
+        android:strokeWidth="32">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:endX="256"
+                android:endY="450"
+                android:startX="256"
+                android:startY="110"
+                android:type="linear">
+                <item
+                    android:color="#FFFFFFFF"
+                    android:offset="0" />
+                <item
+                    android:color="#FF94A3B8"
+                    android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Soft red glow halo -->
+    <path
+        android:fillAlpha="0.32"
+        android:fillColor="#FFFF4D5E"
+        android:pathData="M224,219.32 a32,32 0 1,0 64,0 a32,32 0 1,0 -64,0 Z" />
+
+    <!-- Center red location dot (#FF4D5E) -->
+    <path
+        android:fillColor="#FFFF4D5E"
+        android:pathData="M236.00,219.32 a20,20 0 1,0 40,0 a20,20 0 1,0 -40,0 Z" />
+</vector>
