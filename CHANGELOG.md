@@ -7,19 +7,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [1.1.0] - 2026-11-30
 
 ### Added
-- **Companion Module Card**: Added a live-detecting card for [Alibi Mock Location](https://github.com/kizaki-R/Alibi-Mock-Location) (`com.kizakiworks.alibimocklocation`) with its 44dp official vector logo—shows **Installed / Open** when present or **Recommended / GitHub** otherwise.
-- **Per-Row `ⓘ` Info Popups**: Moved detailed technical explanations into anchored Material 3 rounded popups (`showAtLocation`, auto-flips above when near the bottom) across all interception toggles, debug logging, and active Hero status.
-- **Documentation**: Added a companion module comparison table in `README.md` and `README.zh-TW.md`.
+- **Companion Module Card**: Added a card for [Alibi Mock Location](https://github.com/kizaki-R/Alibi-Mock-Location) that detects whether it is installed—tap to launch directly if installed, or jump to GitHub to download.
+- **Tap-to-View `ⓘ` Info Popups**: Moved feature descriptions into clean floating popups beside each toggle and status card so the main screen stays uncluttered.
+- **Documentation**: Added a comparison table with Alibi Mock Location in `README.md` and `README.zh-TW.md`.
 
 ### Changed
-- **Compact Single-Line Switch Rows**: Condensed all toggle rows to `58dp` single-line layout with unwrapped bold titles and independent `30dp` `ⓘ` buttons.
-- **Flicker-Free Language Switching**: Handled `locale|layoutDirection` changes in place so switching between Traditional Chinese, Simplified Chinese, and English updates the UI without Activity recreation flicker.
-- **Font Scale & Narrow Display Resilience**: Added `11sp`–`21sp` single-line auto-sizing on the header title and flexible pill heights so large system fonts do not clip labels.
+- **Cleaner Single-Line Toggles**: Simplified every switch row into a compact single-line layout.
+- **Instant Language Switching**: Switching between Traditional Chinese, Simplified Chinese, and English now updates the page smoothly without restarting or flickering.
+- **Better Large-Font & Small-Screen Support**: Improved header title and pill sizing so text stays aligned and unclipped under large system fonts or narrow screens.
 
 ### 更新重點（繁體中文）
-- 新增搭配套件 [Alibi Mock Location](https://github.com/kizaki-R/Alibi-Mock-Location) 智慧偵測卡（含官方 44dp 向量 Logo），已安裝可一鍵開啟、未安裝導連 GitHub。
-- 所有開關列精簡為 `58dp` 單行設計，詳細說明收進點擊 `ⓘ` 圓鈕彈出的居中圓角氣泡卡片。
-- 繁體／簡體／英文三語切換改為就地無閃爍重繪，並強化頂部標題單行自動縮放與大字體防裁切。
+- 新增搭配套件 [Alibi Mock Location](https://github.com/kizaki-R/Alibi-Mock-Location) 卡片，會自動偵測安裝狀態：已安裝可直接開啟，未安裝可前往 GitHub 下載。
+- 所有開關列精簡為單行顯示，詳細說明改由點擊各列 `ⓘ` 圖示彈出檢視，畫面更清爽。
+- 繁體／簡體／英文三語切換改為即時更新，不再閃爍重載頁面。
+- 最佳化系統大字體與窄螢幕下的標題與按鈕排版，避免文字被裁切。
 
 ## [1.0.0] - 2026-11-26
 
